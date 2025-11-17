@@ -1,0 +1,192 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Body */
+body {
+  background-color: #fdfcf7;
+  color: #444;
+  line-height: 1.6;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background-color: #f2ede9;
+  border-bottom: 1px solid #e0dad4;
+}
+
+header h1.full-title {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #5b4636;
+}
+
+header h1.short-title {
+  display: none;
+  font-weight: 800;
+  font-size: 1.8rem;
+  color: #5b4636;
+  letter-spacing: 1px;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  text-decoration: none;
+  font-weight: 500;
+  color: #5b4636;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #7a6653;
+}
+
+/* Section */
+section.form-section {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+section.form-section h2 {
+  text-align: center;
+  color: #4d3b2d;
+  margin-bottom: 20px;
+}
+
+/* Search Bar */
+.search-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #dcd3cc;
+  font-size: 1rem;
+}
+
+.search-bar button {
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: none;
+  background-color: #d2c4b5;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.search-bar button:hover {
+  background-color: #8ba885;
+}
+
+/* Letters List / Cards */
+#lettersList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.letter-card {
+  background-color: #f2ede9;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.letter-card:hover {
+  transform: scale(1.02);
+}
+
+.letter-card h3 {
+  color: #5b4636;
+  margin-bottom: 8px;
+}
+
+.letter-card p {
+  color: #444;
+  margin-bottom: 8px;
+  max-height: 90px;
+  overflow: hidden;
+}
+
+.letter-card small {
+  color: #7a6653;
+  font-size: 0.8rem;
+}
+
+/* BACKDROP overlay */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.7);
+}
+
+/* FULLSCREEN LETTER BOX */
+.letter-fullscreen {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fdfcf7;
+  width: 90%;
+  max-width: 700px;
+  padding: 40px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Close button */
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 32px;
+  cursor: pointer;
+  color: #5b4636;
+}
+
+.hello {
+  font-size: 2rem;
+  color: #5b4636;
+  margin-bottom: 20px;
+}
+
+.message {
+  white-space: pre-line;
+  font-size: 1.2rem;
+  margin: 20px 0;
+  color: #444;
+  padding: 0 10px;
+}
+
+.timestamp {
+  margin-top: 25px;
+  font-size: 0.9rem;
+  color: #7a6653;
+}

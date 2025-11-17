@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Browse Letters - Letters Never Sent</title>
+<link rel="stylesheet" href="browse.css">
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <h1 class="full-title">Letters Never Sent</h1>
+  <h1 class="short-title">LNS</h1>
+  <nav>
+    <a href="submit.html">Submit</a>
+    <a href="browse.html">Browse</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+
+<!-- Browse Section -->
+<section class="form-section">
+  <h2>Browse Letters</h2>
+
+  <!-- Search Bar -->
+  <div class="search-bar">
+    <input type="text" id="search" placeholder="Search by name or content">
+    <button type="button" id="clearSearch">Clear Search</button>
+  </div>
+
+  <!-- Letters Container -->
+  <div id="lettersList"></div>
+</section>
+
+<!-- FULLSCREEN MODAL -->
+<div id="letterModal" class="modal">
+
+  <div class="letter-fullscreen">
+    <span id="closeModal" class="close-btn">&times;</span>
+
+    <h1 class="hello">Hello, <span id="modalName"></span></h1>
+
+    <p class="message" id="modalContent"></p>
+
+    <p class="timestamp" id="modalTimestamp"></p>
+  </div>
+
+</div>
+
+<script>
+// Elements
+const lettersList = document.getElementById('lettersList');
+const searchInput = document.getElementById('search');
+const modal = document.getElementById('letterModal');
+const modalName = document.getElementById('modalName');
+const modalContent = document.getElementById('modalContent');
+const modalTimestamp = document.getElementById('modalTimestamp');
+const closeModalBtn = document.getElementById('closeModal');
+
+// Render letters
+function renderLetters(filter='') {
+    const letters = JSON.parse(localStorage.getItem('letters') || '[]');
+    lettersList.innerHTML = '';
+
+    const filtered = letters.filter(l =>
+        l.name.toLowerCase().includes(filter.toLowerCase()) ||
+        l.content.toLowerCase().includes(filter.toLowerCase())
+    );
+
+    if(filtered.length === 0){
+        lettersList.innerHTML = '<p>No results found.</p>';
+        return;
+    }
+
+    filtered.forEach((l, idx) => {
+        const div = document.createElement('div');
+        div.classList.add('letter-card');
+        div.dataset.index = idx;
+        div.innerHTML = `
+            <h3>${l.name}</h3>
+            <p>${l.content.replace(/\n/g,'<br>')}</p>
+            <small>${l.timestamp}</small>
+        `;
+        lettersList.appendChild(div);
+    });
+
+    // Add click event to open modal fullscreen
+    document.querySelectorAll('.letter-card').forEach(card => {
+        card.addEventListener('click', () => {
+            const idx = card.dataset.index;
+            const letters = JSON.parse(localStorage.getItem('letters') || '[]');
+            const letter = letters[idx];
+
+            modalName.textContent = letter.name;
+            modalContent.innerHTML = letter.content.replace(/\n/g,'<br>');
+            modalTimestamp.textContent = letter.timestamp;
+
+            modal.style.display = 'block';
+        });
+    });
+}
+
+// Initial render
+renderLetters();
+
+// Search functionality
+searchInput.addEventListener('input', () => renderLetters(searchInput.value));
+
+// Clear search
+document.getElementById('clearSearch').addEventListener('click', () => {
+    searchInput.value = '';
+    renderLetters();
+});
+
+// Close modal
+closeModalBtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+});
+
+// Close modal if click outside content
+window.addEventListener('click', (e) => {
+    if(e.target === modal) modal.style.display = 'none';
+});
+</script>
+
+</body>
+</html>

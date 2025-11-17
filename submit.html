@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submit a Letter - Letters Never Sent</title>
+  <link rel="stylesheet" href="submit.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+  <h1 class="full-title">Letters never sent</h1>
+  <h1 class="short-title">LNS</h1>
+  <nav>
+    <a href="submit.html">Submit</a>
+    <a href="browse.html">Browse</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+
+
+  <form id="letterForm" class="form-section">
+  <h2>Tell Your Story</h2>
+  <p>Write your letter and share it.</p>
+
+  <label for="sender_name">Your Name</label>
+  <input type="text" id="sender_name" placeholder="Your name" required>
+
+  <label for="letter_content">Letter</label>
+  <textarea id="letter_content" placeholder="Write your letter..." required></textarea>
+
+  <button type="submit">Submit Letter</button>
+</form>
+
+<p id="message"></p>
+
+<script>
+const form = document.getElementById('letterForm');
+form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const name = document.getElementById('sender_name').value.trim();
+    const content = document.getElementById('letter_content').value.trim();
+
+    if(name === '' || content === ''){
+        alert('Please fill in your name and letter.');
+        return;
+    }
+
+    let letters = JSON.parse(localStorage.getItem('letters') || '[]');
+    letters.unshift({
+        name: name,
+        content: content,
+        timestamp: new Date().toLocaleString()
+    });
+    localStorage.setItem('letters', JSON.stringify(letters));
+
+    form.reset();
+    document.getElementById('message').textContent = 'Letter submitted successfully!';
+});
+</script>
+
+</body>
+</html>
